@@ -33,7 +33,9 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip;
 }
+html { overflow-x: clip; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
@@ -255,9 +257,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 760px) {
   .hero { height: 190vh; }
   .hero-pin { --jib-y: max(140px, 19vh); --mast-x: 22px; }
-  .hero-side { top: auto; bottom: 200px; left: 50px; right: auto; text-align: left; font-size: 10.5px; }
-  .wordmark { font-size: clamp(56px, 18.5vw, 120px); }
-  .hero-word { top: 46%; }
+  .hero-side { top: auto; bottom: 150px; left: 50px; right: auto; text-align: left; font-size: 10.5px; }
+  .wordmark { font-size: clamp(56px, 20.5vw, 130px); }
+  .wordmark-sub { font-size: 11px; letter-spacing: .38em; }
+  .hero-word { top: 57%; width: calc(100% - 2 * var(--pad)); }
   .hero-foot { flex-direction: column; align-items: stretch; }
   .hero-foot > div:first-child { background: var(--bg); padding: 14px 18px 0 0; margin: 0 0 -26px; padding-bottom: 26px; }
 .hero-foot p { font-size: 18px; }
@@ -273,7 +276,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hall-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
 .hall-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hall-fallback { position: absolute; inset: 0 0 46% 0; background: center/cover no-repeat; display: none; }
-.no-webgl .hall-fallback { display: block; }
+.hall:not(.ready) .hall-fallback { display: block; }
 .hall-hud {
   position: absolute; top: calc(var(--hdr) + 14px); left: var(--pad); right: var(--pad);
   display: flex; justify-content: space-between; gap: 20px; pointer-events: none;
@@ -375,7 +378,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
    ============================================================ */
 .tl { height: 340vh; position: relative; background: var(--dark); }
 .tl-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: #fff; }
-.tl-stack { position: absolute; inset: 0; }
+.tl-stack { position: absolute; inset: 0; background: #2a2f36 url('https://gjergji-konstruksion.github.io/Berdice-e-Siperme-Shkoder/project5.jpg') center / cover no-repeat; }
+.tl.ready .tl-stack { background: #2a2f36; }
 .tl-stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .tl-stack img:first-child { opacity: 1; }
 .tl-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,12,14,.62), rgba(10,12,14,0) 45%), linear-gradient(0deg, rgba(10,12,14,.55), rgba(10,12,14,0) 30%); pointer-events: none; }
@@ -431,7 +435,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ============================================================
    PROJECTS — sideways rail
    ============================================================ */
-.projects-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 40px; }
+.projects-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 30px; margin-bottom: 40px; }
 .rail-ctrl { display: flex; gap: 8px; }
 .rail-ctrl button { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; transition: background .2s, color .2s; }
 .rail-ctrl button:hover { background: var(--ink); color: #fff; }
@@ -455,6 +459,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .pcard p { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .pcard .loc { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); display: flex; gap: 6px; align-items: center; white-space: nowrap; }
 .pcard .loc svg { width: 12px; height: 12px; color: var(--orange); }
+@media (max-width: 700px) { .rail-ctrl { display: none; } .pcard { flex-basis: 78vw; } }
 
 /* ============================================================
    PROCESS — blueprint
@@ -557,4 +562,70 @@ a.crow:hover svg { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .reveal { opacity: 1; transform: none; }
+}
+
+.tl-now { display: none; font-size: 22px; font-weight: 700; margin-top: 14px; }
+.tl-now small { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 2px; }
+/* ============================================================
+   PHONE READABILITY PASS — bigger text, more air, full 3D view
+   ============================================================ */
+@media (max-width: 760px) {
+  :root { --pad: 22px; }
+  body { font-size: 17px; line-height: 1.65; }
+  .mono, .eyebrow, .tag { font-size: 12px; }
+  .lead { font-size: 17px; line-height: 1.65; }
+  .section { padding: 84px 0; }
+  .h2 { font-size: clamp(38px, 11vw, 64px); }
+
+  /* hero */
+  .hero-side { font-size: 12px; line-height: 1.8; }
+  .hero-foot { bottom: 22px; }
+  .hero-foot p { font-size: 19px; line-height: 1.3; }
+  .hero-actions .btn { height: 52px; font-size: 13px; }
+  .wordmark-sub { font-size: 12px; }
+
+  /* 3D hall: no HUD, compact panel, the model is framed in the free top area by JS */
+  .hall-hud { display: none; }
+  .hall-panel { height: 44%; }
+  .hall-panel-top { padding: 18px var(--pad) 0; gap: 12px; }
+  .hall-panel .eyebrow { margin-bottom: 8px; }
+  .hall-panel h2 { font-size: 18px; line-height: 1.3; }
+  .stage-viewport { mask-image: none; -webkit-mask-image: none; }
+  .stage-card { flex-basis: 74vw; padding: 14px 16px 16px; }
+  .stage-track { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .stage-card h3 { font-size: 19px; margin: 6px 0 4px; }
+  .stage-card p { font-size: 14.5px; line-height: 1.5; }
+  .marquee-track { font-size: 40px; }
+  .fly-caption h2 { font-size: 13vw; }
+  .fly-caption p { font-size: 12px; }
+
+  /* time-lapse: shorter overlays, one big stage name */
+  .tl-copy { top: calc(var(--hdr) + 14px); }
+  .tl-copy h2 { font-size: 26px; line-height: 1.12; }
+  .tl-copy p { font-size: 15px; margin-top: 8px; }
+  .tl-day { top: auto; bottom: 128px; right: var(--pad); }
+  .tl-day .num { font-size: 76px; }
+  .tl-day .lbl { font-size: 12px; }
+  .tl-steps li { font-size: 0; padding-top: 0; border-top-width: 3px; }
+  .tl-steps li b { display: none; }
+  .tl-now { display: block; }
+  .tl-note { font-size: 11px; }
+
+  /* cards & lists */
+  .stage-card .n, .steps .n { font-size: 12px; }
+  .service h3 { font-size: 21px; }
+  .service p, .steps p, .pcard p { font-size: 16px; }
+  .pcard h3 { font-size: 21px; }
+  .pcard .loc { font-size: 12px; }
+  .stat > span { font-size: 12px; }
+  .types li { font-size: 12px; }
+  .ftr li, .ftr p { font-size: 16px; }
+  .ftr-bottom { font-size: 11px; }
+  .crow small { font-size: 12px; }
+  .field span { font-size: 12px; }
+  .field input, .field select, .field textarea { font-size: 16px; } /* 16px stops iPhone auto-zoom on focus */
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .hero-side { display: none; }
+  .hero-foot p { font-size: 17px; }
 }
