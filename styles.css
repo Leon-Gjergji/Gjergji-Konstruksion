@@ -257,10 +257,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 760px) {
   .hero { height: 190vh; }
   .hero-pin { --jib-y: max(140px, 19vh); --mast-x: 22px; }
-  .hero-side { top: auto; bottom: 200px; left: 50px; right: auto; text-align: left; font-size: 10.5px; }
+  .hero-side { top: auto; bottom: 150px; left: 50px; right: auto; text-align: left; font-size: 10.5px; }
   .wordmark { font-size: clamp(56px, 20.5vw, 130px); }
   .wordmark-sub { font-size: 11px; letter-spacing: .38em; }
-  .hero-word { top: 44%; width: calc(100% - 2 * var(--pad)); }
+  .hero-word { top: 57%; width: calc(100% - 2 * var(--pad)); }
   .hero-foot { flex-direction: column; align-items: stretch; }
   .hero-foot > div:first-child { background: var(--bg); padding: 14px 18px 0 0; margin: 0 0 -26px; padding-bottom: 26px; }
 .hero-foot p { font-size: 18px; }
