@@ -33,7 +33,9 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip;
 }
+html { overflow-x: clip; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
@@ -256,8 +258,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .hero { height: 190vh; }
   .hero-pin { --jib-y: max(140px, 19vh); --mast-x: 22px; }
   .hero-side { top: auto; bottom: 200px; left: 50px; right: auto; text-align: left; font-size: 10.5px; }
-  .wordmark { font-size: clamp(56px, 18.5vw, 120px); }
-  .hero-word { top: 46%; }
+  .wordmark { font-size: clamp(56px, 20.5vw, 130px); }
+  .wordmark-sub { font-size: 11px; letter-spacing: .38em; }
+  .hero-word { top: 44%; width: calc(100% - 2 * var(--pad)); }
   .hero-foot { flex-direction: column; align-items: stretch; }
   .hero-foot > div:first-child { background: var(--bg); padding: 14px 18px 0 0; margin: 0 0 -26px; padding-bottom: 26px; }
 .hero-foot p { font-size: 18px; }
@@ -273,7 +276,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hall-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
 .hall-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hall-fallback { position: absolute; inset: 0 0 46% 0; background: center/cover no-repeat; display: none; }
-.no-webgl .hall-fallback { display: block; }
+.hall:not(.ready) .hall-fallback { display: block; }
 .hall-hud {
   position: absolute; top: calc(var(--hdr) + 14px); left: var(--pad); right: var(--pad);
   display: flex; justify-content: space-between; gap: 20px; pointer-events: none;
@@ -375,7 +378,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
    ============================================================ */
 .tl { height: 340vh; position: relative; background: var(--dark); }
 .tl-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: #fff; }
-.tl-stack { position: absolute; inset: 0; }
+.tl-stack { position: absolute; inset: 0; background: #2a2f36 url('https://gjergji-konstruksion.github.io/Berdice-e-Siperme-Shkoder/project5.jpg') center / cover no-repeat; }
+.tl.ready .tl-stack { background: #2a2f36; }
 .tl-stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .tl-stack img:first-child { opacity: 1; }
 .tl-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,12,14,.62), rgba(10,12,14,0) 45%), linear-gradient(0deg, rgba(10,12,14,.55), rgba(10,12,14,0) 30%); pointer-events: none; }
@@ -431,7 +435,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ============================================================
    PROJECTS — sideways rail
    ============================================================ */
-.projects-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 40px; }
+.projects-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 30px; margin-bottom: 40px; }
+@media (max-width: 700px) { .rail-ctrl { display: none; } .pcard { flex-basis: 78vw; } }
 .rail-ctrl { display: flex; gap: 8px; }
 .rail-ctrl button { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; transition: background .2s, color .2s; }
 .rail-ctrl button:hover { background: var(--ink); color: #fff; }
