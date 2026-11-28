@@ -35,7 +35,14 @@ function createHero() {
   let L = null;
   let vel = 0, lastP = 0;
 
+  function fitWord() {
+    word.style.fontSize = '';
+    const avail = pin.clientWidth - 2 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')) || 20);
+    const w = word.scrollWidth;
+    if (w > avail) word.style.fontSize = (parseFloat(getComputedStyle(word).fontSize) * avail / w) + 'px';
+  }
   function layout() {
+    fitWord();
     const P = pin.getBoundingClientRect();
     const sr = slot.getBoundingClientRect();
     const jr = jib.getBoundingClientRect();

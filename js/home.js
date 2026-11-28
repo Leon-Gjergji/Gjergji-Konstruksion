@@ -134,9 +134,39 @@ function createHall() {
   }
 
   const vPos = new THREE.Vector3(), vTgt = new THREE.Vector3();
+  const BOX = [];
+  for (const x of [-13.5, 13.5]) for (const y of [-0.4, 10.4]) for (const z of [-23.6, 23.6]) BOX.push(new THREE.Vector3(x, y, z));
+  const tmp = new THREE.Vector3();
+  let viewShift = 0;
+  // Phones: find the distance at which the whole hall fits between the header and the dark panel,
+  // then shift the picture so the hall sits in the middle of that free area.
+  function fitPortrait(a, pos, tgt) {
+    const az = lerp(0.18, 0.5, a), el = 0.5;
+    const C = new THREE.Vector3(0, 5, 0);
+    const dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
+    const panelTop = panel.getBoundingClientRect().top - pin.getBoundingClientRect().top;
+    const topPx = 76;                                   // below the fixed header
+    const yMax = 1 - (2 * topPx) / Hh, yMin = 1 - (2 * panelTop) / Hh;
+    const m = 0.9;
+    let d = 90, ext;
+    camera.fov = 38;
+    camera.clearViewOffset();
+    for (let it = 0; it < 4; it++) {
+      camera.position.copy(C).addScaledVector(dir, d); camera.lookAt(C); camera.updateMatrixWorld(); camera.updateProjectionMatrix();
+      ext = [1, -1, 1, -1];
+      for (const p of BOX) { tmp.copy(p).project(camera); ext[0] = Math.min(ext[0], tmp.x); ext[1] = Math.max(ext[1], tmp.x); ext[2] = Math.min(ext[2], tmp.y); ext[3] = Math.max(ext[3], tmp.y); }
+      const needH = (ext[3] - ext[2]) / ((yMax - yMin) * m), needW = (ext[1] - ext[0]) / (2 * m);
+      d *= Math.max(needH, needW);
+    }
+    pos.copy(camera.position); tgt.copy(C);
+    const dy = (yMin + yMax) / 2 - (ext[2] + ext[3]) / 2;
+    viewShift = (dy * Hh) / 2;
+  }
   function orbitPose(a, pos, tgt) {
     const aspect = W / Hh;
     const portrait = aspect < 1;
+    if (portrait) { fitPortrait(a, pos, tgt); return; }
+    viewShift = 0;
     const az = portrait ? lerp(0.12, 0.42, a) : lerp(0.6, 1.02, a);
     const R = portrait ? Math.max(95, 50 / (2 * Math.tan((19 * Math.PI) / 180) * aspect)) : Math.max(84, 84 * (1.45 / aspect));
     const camH = portrait ? R * 0.36 : 30;
@@ -154,8 +184,14 @@ function createHall() {
     phaseName.textContent = names[idx];
     cards.forEach((c, i) => c.classList.toggle('active', i === idx));
     meters.forEach((m, i) => (m.style.width = (i < idx ? 100 : i === idx ? local * 100 : 0) + '%'));
-    const f = (idx + local) / 6;
-    track.style.transform = `translate3d(${-f * trackMax}px,0,0)`;
+    if (window.innerWidth < 760) {
+      // phones: one whole card at a time, snapped to the current phase
+      const step = cards[0].offsetWidth + 14;
+      track.style.transform = `translate3d(${-Math.min(idx * step, trackMax)}px,0,0)`;
+    } else {
+      const f = (idx + local) / 6;
+      track.style.transform = `translate3d(${-f * trackMax}px,0,0)`;
+    }
     marquee.style.transform = `translate3d(${-p * marqueeW * 0.42}px,0,0)`;
     const out = ease(clamp(q / 0.24));
     panel.style.transform = `translate3d(0,${out * 102}%,0)`;
@@ -196,7 +232,10 @@ function createHall() {
         fov = lerp(38, 64, smooth(0, 0.6, k2));
       }
     }
-    if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
+    camera.fov = fov;
+    const shift = viewShift * (1 - ease(clamp(q / 0.32)));
+    if (Math.abs(shift) > 0.5) camera.setViewOffset(W, Hh, 0, shift, W, Hh); else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
     camera.position.copy(vPos);
     camera.lookAt(vTgt);
     renderer.render(scene, camera);
@@ -318,6 +357,8 @@ function createTimelapse() {
   const stack = sec.querySelector('.tl-stack');
   const num = sec.querySelector('.tl-num');
   const steps = [...sec.querySelectorAll('.tl-steps li')];
+  const nowDay = sec.querySelector('.tl-now small');
+  const nowName = sec.querySelector('.tl-now span');
   const days = Number(sec.dataset.days) || 90;
   sec.querySelector('.tl-day small').textContent = ' / ' + String(days).padStart(3, '0');
   let imgs = [];
@@ -338,7 +379,7 @@ function createTimelapse() {
     imgs = urls.map((u, i) => {
       const im = new Image();
       im.src = u;
-      im.alt = i === 0 ? 'Simulim 3D i montimit të një kapanoni çeliku, në pesë faza' : '';
+      im.alt = i === 0 ? 'Simulim 3D i montimit të një kapanoni hekuri, në pesë faza' : '';
       stack.appendChild(im);
       return im;
     });
@@ -366,6 +407,7 @@ function createTimelapse() {
     num.textContent = String(day).padStart(3, '0');
     const idx = Math.min(4, Math.floor(t + 0.5));
     steps.forEach((s, i) => { s.classList.toggle('active', i === idx); s.classList.toggle('done', i < idx); });
+    if (nowName) { nowName.textContent = steps[idx].querySelector('b').textContent; nowDay.textContent = 'Dita ' + steps[idx].dataset.day; }
   }
   return { sec, layout() {}, update, prepare };
 }

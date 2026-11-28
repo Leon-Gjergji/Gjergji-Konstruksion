@@ -24,7 +24,7 @@ if (form) {
 
     const lines = [
       'Përshëndetje Gjergji Konstruksion,',
-      'Dëshiroj një ofertë për një strukturë çeliku.',
+      'Dëshiroj një ofertë për një strukturë hekuri.',
       '',
       `Emri: ${d.emri}`,
       `Lloji: ${d.lloji}`,
