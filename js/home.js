@@ -241,11 +241,11 @@ function createHall() {
     const aspect = W / Hh;
     const portrait = aspect < 1;
     const az = portrait ? lerp(0.12, 0.42, a) : lerp(0.6, 1.02, a);
-    const R = portrait ? Math.max(80, 34 / (2 * Math.tan((19 * Math.PI) / 180) * aspect)) : Math.max(84, 84 * (1.45 / aspect));
+    const R = portrait ? Math.max(95, 50 / (2 * Math.tan((19 * Math.PI) / 180) * aspect)) : Math.max(84, 84 * (1.45 / aspect));
     const camH = portrait ? R * 0.36 : 30;
     pos.set(Math.sin(az) * R, camH, Math.cos(az) * R);
     // Aim below the hall so it sits in the top half of the screen (the dark panel covers the bottom half)
-    const down = Math.atan2(camH - 4, R) + (portrait ? 0.2 : 0.155);
+    const down = Math.atan2(camH - 4, R) + (portrait ? 0.11 : 0.155);
     tgt.set(0, camH - R * Math.tan(down), 0);
   }
 
@@ -365,8 +365,8 @@ async function renderStages() {
   scene.add(hemi, sun, sun.target, inside, lampL, lampR);
 
   const cam = new THREE.PerspectiveCamera(portrait ? 52 : 40, W / Hh, 0.5, 2000);
-  if (portrait) { cam.position.set(30, 2.2, 66); cam.lookAt(-1, 8.5, 0); }
-  else { cam.position.set(31, 2.3, 52); cam.lookAt(-3, 6.8, 0); }
+  if (portrait) { cam.position.set(44, 6.5, 96); cam.lookAt(-5, 9, 0); }
+  else { cam.position.set(31, 5.6, 52); cam.lookAt(-3, 5.6, 0); }
 
   const all = (k) => H.parts[k];
   const show = (keys, on) => keys.forEach((k) => all(k).forEach((m) => (m.visible = on)));
